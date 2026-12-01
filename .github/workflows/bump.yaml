@@ -103,6 +103,8 @@ jobs:
       - name: 同步 dev 分支
         run: |
           if git ls-remote --heads origin dev | grep -q refs/heads/dev; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git checkout -B dev origin/dev
             git merge --no-edit origin/main
             git push origin dev
