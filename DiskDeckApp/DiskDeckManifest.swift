@@ -1,7 +1,14 @@
 import KernelCore
 import LumiFactory
+import PluginAbout
 import PluginDiskInfo
+import PluginFileLog
+import PluginPluginManager
+import PluginSettingGeneral
+import PluginSettingView
 import PluginThemePack
+import PluginToast
+import ProviderRootView
 import SwiftUI
 import WorkbenchRootView
 
@@ -43,7 +50,8 @@ enum DiskDeckManifest {
                 settingsWindowID: "diskdeck.settings",
                 accessibilityPrefix: "diskdeck",
                 mainWindowMinimumSize: CGSize(width: 860, height: 560),
-                mainWindowDefaultSize: CGSize(width: 1040, height: 740)
+                mainWindowDefaultSize: CGSize(width: 1040, height: 740),
+                settingsWindowDefaultSize: CGSize(width: 960, height: 600)
             ),
             makePlugins: { makePlugins() },
             storage: HostStorageConfiguration(
@@ -53,7 +61,8 @@ enum DiskDeckManifest {
                 builtinThemeIDs: builtinThemeIDs,
                 catalogThemeIDs: catalogThemeIDs
             ),
-            rootViewLayout: rootViewLayout
+            rootViewLayout: rootViewLayout,
+            features: HostFeatures(quitsWhenLastWindowClosed: true)
         )
     }
 
@@ -62,6 +71,32 @@ enum DiskDeckManifest {
     /// 稳定顺序的插件数组，order 越小越先启动。
     static func makePlugins() -> [any SuperPlugin] {
         [
+            // order 1：品牌文件日志（订阅 com.coffic.diskdeck 子系统）。
+            FileLogPlugin(
+                configuration: FileLogPluginConfiguration(
+                    branding: DiskDeckBranding.fileLog,
+                    uninstallBranding: DiskDeckBranding.uninstall
+                )
+            ),
+            // order 3：设置外壳（替换默认设置页，渲染 App 图标头部）。
+            PluginSettingView(id: "com.coffic.diskdeck.plugin.setting-view"),
+            // order 10：Toast 浮层挂在根视图 overlay 上。
+            ToastSuperPlugin(
+                id: "com.coffic.diskdeck.plugin.toast",
+                overlayInstaller: { kernel, center in
+                    kernel.resolveProvider((any RootViewProviding).self)?.addOverlays([
+                        RootOverlayItem(id: ToastSuperPlugin.overlayID) { content in
+                            ToastOverlay(content: content, center: center)
+                        },
+                    ])
+                },
+                overlayUninstaller: { kernel in
+                    kernel.resolveProvider((any RootViewProviding).self)?
+                        .removeOverlays(ids: [ToastSuperPlugin.overlayID])
+                }
+            ),
+            // order 10：磁盘信息是唯一的内容来源，启动即激活入口。
+            DiskInfoPlugin(configuration: .diskDeck),
             // order 79：品牌主题（只加载 lumi 主题，跟随系统 / 暗 / 亮）。
             ThemePackPlugin(
                 id: "com.coffic.diskdeck.plugin.theme-pack",
@@ -69,8 +104,19 @@ enum DiskDeckManifest {
                 policy: .alwaysOn,
                 themeIDs: catalogThemeIDs
             ),
-            // order 10：磁盘信息是唯一的内容来源，启动即激活入口。
-            DiskInfoPlugin(configuration: .diskDeck),
+            // order 90：插件管理，同时承载插件启用状态存储。
+            PluginPluginManager(id: "com.coffic.diskdeck.plugin.plugin-manager"),
+            // order 95：关于。
+            AboutPlugin(
+                id: "com.coffic.diskdeck.plugin.about",
+                configuration: AboutConfiguration(
+                    officialWebsiteURLString: DiskDeckBranding.websiteURLString,
+                    privacyPolicyURLString: DiskDeckBranding.privacyPolicyURLString,
+                    termsOfServiceURLString: DiskDeckBranding.termsOfServiceURLString
+                )
+            ),
+            // order 100：设置 - 通用。
+            SettingGeneralPlugin(configuration: .diskDeck),
         ]
     }
 }

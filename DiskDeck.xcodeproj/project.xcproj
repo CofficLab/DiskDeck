@@ -8,9 +8,9 @@
     "development": "en",
     "supported": [
       "Base",
+      "zh-HK",
       "zh-Hans",
       "zh-Hant",
-      "zh-HK",
       "zh-TW",
     ],
   },
@@ -66,6 +66,42 @@
       "version": {
         "up-to-next-major-version": "1.2.4",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/lumi-softworks/LumiPluginAbout.git",
+      "version": {
+        "up-to-next-major-version": "3.1.2",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/lumi-softworks/LumiPluginFileLog.git",
+      "version": {
+        "up-to-next-major-version": "1.1.0",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/lumi-softworks/LumiPluginPluginManager.git",
+      "version": {
+        "up-to-next-major-version": "1.8.1",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/lumi-softworks/LumiPluginSettingGeneral.git",
+      "version": {
+        "up-to-next-major-version": "1.4.1",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/lumi-softworks/LumiPluginSettingView.git",
+      "version": {
+        "up-to-next-major-version": "1.0.6",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/lumi-softworks/LumiPluginToast.git",
+      "version": {
+        "up-to-next-major-version": "1.2.6",
+      },
     },
   ],
   "files": [
@@ -108,8 +144,12 @@
           "product-name": "KernelCore",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "package": "LumiUI",
-          "product-name": "LumiUI",
+          "package": "LumiPluginRootView",
+          "product-name": "WorkbenchRootView",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiPluginThemePack",
+          "product-name": "PluginThemePack",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "LumiProviders",
@@ -124,16 +164,36 @@
           "product-name": "ProviderUninstall",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "package": "LumiPluginAbout",
+          "product-name": "PluginAbout",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiPluginFileLog",
+          "product-name": "PluginFileLog",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiPluginPluginManager",
+          "product-name": "PluginPluginManager",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiPluginSettingGeneral",
+          "product-name": "PluginSettingGeneral",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiPluginSettingView",
+          "product-name": "PluginSettingView",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiPluginToast",
+          "product-name": "PluginToast",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "LumiSettings",
           "product-name": "ProviderSettingView",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "package": "LumiPluginThemePack",
-          "product-name": "PluginThemePack",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "LumiPluginRootView",
-          "product-name": "WorkbenchRootView",
+          "package": "LumiUI",
+          "product-name": "LumiUI",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "PluginDiskInfo",
