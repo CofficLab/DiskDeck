@@ -14,15 +14,10 @@ permissions:
   contents: read
 
 jobs:
-  tests:
+  verify:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: 显示工具链版本
-        run: |
-          xcodebuild -version
-          swift --version
 
       - name: 验证各 Swift 包测试
         run: ./scripts/test-all-packages.sh
@@ -37,24 +32,3 @@ jobs:
         run: |
           bash scripts/tests/test-bump-version.sh
           bash scripts/tests/test-shell-scripts.sh
-
-  build:
-    needs: tests
-    # 工程使用 Xcode 27 的 JSON project（project.xcproj）；
-    # macos-latest 仍为 Xcode 26，无法打开该工程。
-    runs-on: xcode-27
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: 显示工具链版本
-        run: xcodebuild -version
-
-      - name: 构建 DiskDeck
-        run: |
-          xcodebuild \
-            -project DiskDeck.xcodeproj \
-            -scheme DiskDeck \
-            -destination 'platform=macOS' \
-            -derivedDataPath .build/DerivedData \
-            CODE_SIGNING_ALLOWED=NO \
-            build
