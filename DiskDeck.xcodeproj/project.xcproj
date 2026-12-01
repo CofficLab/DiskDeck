@@ -144,26 +144,6 @@
           "product-name": "KernelCore",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "package": "LumiPluginRootView",
-          "product-name": "WorkbenchRootView",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "LumiPluginThemePack",
-          "product-name": "PluginThemePack",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "LumiProviders",
-          "product-name": "ProviderRootView",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "LumiProviders",
-          "product-name": "ProviderSettingView",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "LumiProviders",
-          "product-name": "ProviderUninstall",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
           "package": "LumiPluginAbout",
           "product-name": "PluginAbout",
           "build-phase": { "build-phase": "frameworks" },
@@ -176,6 +156,10 @@
           "product-name": "PluginPluginManager",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "package": "LumiPluginRootView",
+          "product-name": "WorkbenchRootView",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "LumiPluginSettingGeneral",
           "product-name": "PluginSettingGeneral",
           "build-phase": { "build-phase": "frameworks" },
@@ -184,8 +168,24 @@
           "product-name": "PluginSettingView",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "package": "LumiPluginThemePack",
+          "product-name": "PluginThemePack",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "LumiPluginToast",
           "product-name": "PluginToast",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiProviders",
+          "product-name": "ProviderRootView",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiProviders",
+          "product-name": "ProviderSettingView",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LumiProviders",
+          "product-name": "ProviderUninstall",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "LumiSettings",
@@ -238,7 +238,7 @@
         "MACOSX_DEPLOYMENT_TARGET": "14.0",
         "MARKETING_VERSION": "0.1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.coffic.diskdeck",
-        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "PRODUCT_NAME": "DiskDeck",
         "SDKROOT": "macosx",
         "SUPPORTED_PLATFORMS": "macosx",
         "SUPPORTS_MACCATALYST": "NO",
