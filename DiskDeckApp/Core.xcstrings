@@ -1,41 +1,181 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "No content" : {
-      "comment" : "Fallback shown when the content provider is unavailable",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No content"
+  "sourceLanguage": "en",
+  "strings": {
+    "No content": {
+      "comment": "Fallback shown when the content provider is unavailable",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No content"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暂无内容"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无内容"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暫無內容"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫無內容"
           }
         },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暫無內容"
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫無內容"
           }
         },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暫無內容"
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫無內容"
+          }
+        }
+      }
+    },
+    "Delete DiskDeck data": {
+      "comment": "Phrase the user must type before deleting DiskDeck data",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete DiskDeck data"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 DiskDeck 数据"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除 DiskDeck 資料"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除 DiskDeck 資料"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除 DiskDeck 資料"
+          }
+        }
+      }
+    },
+    "DiskDeck data": {
+      "comment": "Uninstall target label for DiskDeck application data",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck data"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 数据"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 資料"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 資料"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 資料"
+          }
+        }
+      }
+    },
+    "DiskDeck app": {
+      "comment": "Uninstall target label for the DiskDeck app bundle",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck app"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 應用"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 應用"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 應用"
+          }
+        }
+      }
+    },
+    "DiskDeck reads volume and disk information locally to display it. Nothing leaves your Mac.": {
+      "comment": "Privacy statement shown in General settings",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck reads volume and disk information locally to display it. Nothing leaves your Mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 仅在本机读取卷与磁盘信息用于展示，不会上传任何数据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 僅在本機讀取卷與磁碟資訊用於展示，不會上傳任何資料。"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 僅在本機讀取卷與磁碟資訊用於展示，不會上傳任何資料。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DiskDeck 僅在本機讀取卷與磁碟資訊用於展示，不會上傳任何資料。"
           }
         }
       }
     }
   },
-  "version" : "1.1"
+  "version": "1.1"
 }
