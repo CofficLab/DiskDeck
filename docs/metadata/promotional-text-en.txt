@@ -1,0 +1,1 @@
+See every volume, watch live I/O, and measure sequential speed—all in one calm macOS utility. Local-only, native, and fast.

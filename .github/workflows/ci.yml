@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 显示工具链版本
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: 验证各 Swift 包测试
+        run: ./scripts/test-all-packages.sh
+
+      - name: 验证 App Store 元数据
+        run: python3 scripts/check-metadata.py
+
+      - name: 验证本地化标签
+        run: python3 scripts/check-localizations.py
+
+      - name: 验证脚本回归测试
+        run: |
+          bash scripts/tests/test-bump-version.sh
+          bash scripts/tests/test-shell-scripts.sh
+
+      - name: 构建 DiskDeck
+        run: |
+          xcodebuild \
+            -project DiskDeck.xcodeproj \
+            -scheme DiskDeck \
+            -destination 'platform=macOS' \
+            -derivedDataPath .build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
