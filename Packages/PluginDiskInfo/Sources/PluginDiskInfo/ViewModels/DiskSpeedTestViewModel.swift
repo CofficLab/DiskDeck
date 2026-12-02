@@ -32,6 +32,11 @@ final class DiskSpeedTestViewModel: ObservableObject {
         targets.first { $0.id == selectedTargetID } ?? targets.first
     }
 
+    /// 重新扫描已挂载卷并刷新测试目标；视图出现时调用。
+    func refreshTargets() {
+        syncTargets(from: DiskInfoService.loadVolumes())
+    }
+
     /// 卷清单变化时重建目标列表，尽量保留当前选择。
     func syncTargets(from volumes: [VolumeSnapshot]) {
         var next: [DiskSpeedTarget] = []

@@ -301,7 +301,7 @@ private struct SpeedGaugeView: View {
                 .font(.appCaption)
                 .foregroundStyle(theme.textSecondary)
 
-            Text("0 – \(DiskFormat.speed(scale))")
+            Text(verbatim: "0 – \(DiskFormat.speed(scale))")
                 .font(.appMonoCaption)
                 .foregroundStyle(theme.textTertiary)
         }

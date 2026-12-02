@@ -30,7 +30,7 @@ struct VolumeCardView: View {
                             .foregroundStyle(theme.textPrimary)
                             .lineLimit(1)
 
-                        Text("\(DiskFormat.capacity(volume.used)) / \(DiskFormat.capacity(volume.total))")
+                        Text(verbatim: "\(DiskFormat.capacity(volume.used)) / \(DiskFormat.capacity(volume.total))")
                             .font(.appCaption)
                             .foregroundStyle(theme.textSecondary)
                             .monospacedDigit()

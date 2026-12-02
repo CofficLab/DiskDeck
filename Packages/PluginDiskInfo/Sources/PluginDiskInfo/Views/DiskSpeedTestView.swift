@@ -35,7 +35,10 @@ struct DiskSpeedTestView: View {
                 historySection
             }
         }
-        .onAppear { viewModel.loadHistory() }
+        .onAppear {
+            viewModel.refreshTargets()
+            viewModel.loadHistory()
+        }
         .confirmationDialog(
             DiskInfoLocalization.string("Clear speed test history?"),
             isPresented: $showsClearConfirmation
