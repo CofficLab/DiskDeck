@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DiskDeck 02-live-io mac en</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="canvas mac en t-liveio">
+  <div class="header">
+    <div class="brand-row"><img src="../../assets/diskdeck-icon.png" alt=""><span class="brand-name">DiskDeck</span><span class="badge">Disk Utility</span></div>
+    <div class="rule"></div>
+    <h1>Watch I/O<br>in real time</h1>
+    <p class="sub">Read and write throughput with IOPS, updated every second.</p>
+    <div class="feats">
+      <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg></div><div><div class="fname">Throughput</div><div class="fdesc">Bytes per second</div></div></div>
+      <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg></div><div><div class="fname">IOPS</div><div class="fdesc">Operations per second</div></div></div>
+      <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M15 8h4v4"/></svg></div><div><div class="fname">Trend</div><div class="fdesc">60-second history</div></div></div>
+    </div>
+  </div>
+  <div class="mac-window" id="screen"></div>
+  <script src="../../shared/poster.js"></script>
+  <script>renderPoster({ lang: 'en', view: 'liveio' })</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>DiskDeck 02-live-io mac hans</title>
+<link rel="stylesheet" href="../../shared/poster.css">
+</head>
+<body class="canvas mac hans t-liveio">
+  <div class="header">
+    <div class="brand-row"><img src="../../assets/diskdeck-icon.png" alt=""><span class="brand-name">DiskDeck</span><span class="badge">macOS 磁盘工具</span></div>
+    <div class="rule"></div>
+    <h1>实时观察<br>读写活动</h1>
+    <p class="sub">每秒更新的读写吞吐与 IOPS。</p>
+    <div class="feats">
+      <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg></div><div><div class="fname">吞吐量</div><div class="fdesc">每秒字节数</div></div></div>
+      <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg></div><div><div class="fname">IOPS</div><div class="fdesc">每秒操作数</div></div></div>
+      <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M15 8h4v4"/></svg></div><div><div class="fname">走势</div><div class="fdesc">60 秒历史</div></div></div>
+    </div>
+  </div>
+  <div class="mac-window" id="screen"></div>
+  <script src="../../shared/poster.js"></script>
+  <script>renderPoster({ lang: 'hans', view: 'liveio' })</script>
+</body>
+</html>
