@@ -91,6 +91,7 @@ body.readme .mac-window {
   top: 96px;
   width: 680px;
   height: 508px;
+  transform: none;
   box-shadow:
     0 46px 110px rgba(0, 0, 0, 0.6),
     0 0 110px rgba(10, 132, 255, 0.14);
