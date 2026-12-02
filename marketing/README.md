@@ -2,6 +2,28 @@
 
 DiskDeck 的商店素材：App Store 元数据与宣传截图。参考 Cisum / Wakey 的 `marketing` 目录结构。
 
+## README 横幅
+
+README 顶部的横幅同样用 HTML/CSS 复刻界面，再由无头 Chrome 截图：
+
+- `src/readme/en.html`、`src/readme/zh.html` — 两种语言的页面（左侧文案 + Mac 窗口）
+- `src/shared/readme.css` — 横幅版式；窗口样式复用 `src/shared/poster.css`
+- `ReadmeImages/render.sh` — 渲染脚本，输出到仓库的 `docs/`：
+
+| 文件 | 用于 |
+| --- | --- |
+| `docs/readme-preview-en.webp` | [README.md](../README.md) |
+| `docs/readme-preview-zh.webp` | [README_zh.md](../README_zh.md) |
+
+页面按 1400 × 700 的 CSS 画布排版，渲染时以 2 倍缩放截图为 2800 × 1400 的 PNG，再转码为 WebP（`cwebp -q 90`，缺失时回退 `sips`）。
+
+```sh
+cd marketing/ReadmeImages
+./render.sh
+```
+
+依赖 Google Chrome。
+
 ## App Store 元数据
 
 `AppStoreMetadata/` 存放各语言的商店文案（名称、副标题、关键词、宣传文本、描述）：

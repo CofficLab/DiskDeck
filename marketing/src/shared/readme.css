@@ -1,0 +1,121 @@
+/* DiskDeck README hero — 1400 × 700 CSS px, rendered at 2× (2800 × 1400).
+   复用 poster.css 的暗色主题、品牌行与 Mac 窗口。 */
+
+body.readme {
+  width: 1400px;
+  height: 700px;
+}
+
+/* ===================== 左侧文案 ===================== */
+
+.copy {
+  position: absolute;
+  left: 72px;
+  top: 148px;
+  width: 430px;
+  z-index: 4;
+}
+
+.copy .brand-row img { width: 46px; height: 46px; }
+.copy .brand-name { font-size: 25px; }
+
+.copy .rule { margin-top: 26px; }
+
+.copy h1 {
+  margin-top: 18px;
+  font-size: 46px;
+  line-height: 1.22;
+}
+
+.copy .sub {
+  margin-top: 18px;
+  max-width: 404px;
+  font-size: 16px;
+  line-height: 1.68;
+}
+
+.platform-chips {
+  display: flex;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.pchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #cfd3de;
+}
+
+.pchip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+
+/* ===================== 底部标语 ===================== */
+
+.tagline {
+  position: absolute;
+  left: 72px;
+  bottom: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink-mute);
+  z-index: 4;
+}
+
+.tagline::before {
+  content: "";
+  width: 3px;
+  height: 17px;
+  border-radius: 2px;
+  background: var(--tint);
+}
+
+/* ===================== Mac 窗口 ===================== */
+
+body.readme .mac-window {
+  left: 560px;
+  top: 96px;
+  width: 680px;
+  height: 508px;
+  box-shadow:
+    0 46px 110px rgba(0, 0, 0, 0.6),
+    0 0 110px rgba(10, 132, 255, 0.14);
+}
+
+/* 窗口更大，内容字号整体放大一档 */
+body.readme .win-chrome { height: 42px; }
+body.readme .win-title { font-size: 12px; }
+body.readme .rail { width: 52px; padding-top: 14px; gap: 8px; }
+body.readme .ric { width: 38px; height: 38px; }
+body.readme .ric svg { width: 19px; height: 19px; }
+body.readme .content { padding: 20px 22px; gap: 14px; }
+body.readme .view-title { font-size: 19px; }
+body.readme .view-sub { font-size: 11px; }
+body.readme .tag { font-size: 10.5px; }
+body.readme .card { padding: 15px; border-radius: 14px; }
+body.readme .card-label { font-size: 10.5px; }
+body.readme .dmeta { font-size: 10.5px; }
+body.readme .cards3 { gap: 12px; }
+body.readme .cards3 .card { padding: 14px; }
+body.readme .donut { width: 62px; height: 62px; }
+body.readme .donut span { font-size: 13.5px; }
+body.readme .dnum .big { font-size: 17px; }
+body.readme .dnum .small { font-size: 10.5px; }
+body.readme .lsrow { font-size: 11px; }
+body.readme .crow .cname { font-size: 11px; width: 110px; }
+body.readme .crow .cbar { height: 6px; }
+body.readme .crow .cval { font-size: 10.5px; width: 78px; }

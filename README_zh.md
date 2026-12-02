@@ -8,6 +8,8 @@ DiskDeck 是一款专注的 macOS 磁盘工具：查看每个卷、每块内置�
 [![macOS](https://img.shields.io/badge/macOS-14.0+-blue.svg)](https://developer.apple.com/macos/)
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
+![DiskDeck — 专注的 macOS 磁盘工具](./docs/readme-preview-zh.webp)
+
 ## ✨ 功能特性
 
 - **卷一览**：集中查看每个已挂载卷的容量、剩余空间与状态。
@@ -34,6 +36,7 @@ open DiskDeck.xcodeproj   # 选择 DiskDeck scheme 运行
 - `DiskDeckApp/` —— App target、`DiskDeck-Info.plist`、资源与品牌清单
 - `Packages/PluginDiskInfo/` —— 内置插件包（卷、硬件、实时读写、测速），与 Lumi 中的副本保持同步
 - `docs/metadata/` —— App Store 元数据（描述、关键词、推广文本）
+- `marketing/` —— App Store 元数据与截图源文件（README 横幅、宣传海报）
 
 ### 测试
 

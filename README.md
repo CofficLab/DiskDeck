@@ -8,6 +8,8 @@ DiskDeck is a focused macOS disk utility: every volume, every internal drive, li
 [![macOS](https://img.shields.io/badge/macOS-14.0+-blue.svg)](https://developer.apple.com/macos/)
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
+![DiskDeck — a focused disk utility for macOS](./docs/readme-preview-en.webp)
+
 ## ✨ Features
 
 - **Volumes at a glance**: See every mounted volume with capacity, free space and health in one place.
@@ -34,6 +36,7 @@ open DiskDeck.xcodeproj   # select the DiskDeck scheme and run
 - `DiskDeckApp/` — app target, `DiskDeck-Info.plist`, assets and brand manifest
 - `Packages/PluginDiskInfo/` — vendored plugin package (volumes, hardware, live I/O, speed test); kept in sync with the Lumi copy
 - `docs/metadata/` — App Store metadata (description, keywords, promotional text)
+- `marketing/` — App Store metadata and screenshot sources (README hero, posters)
 
 ### Tests
 
