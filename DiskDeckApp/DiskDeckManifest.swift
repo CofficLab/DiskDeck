@@ -95,8 +95,13 @@ enum DiskDeckManifest {
                         .removeOverlays(ids: [ToastSuperPlugin.overlayID])
                 }
             ),
-            // order 10：磁盘信息是唯一的内容来源，启动即激活入口。
-            DiskInfoPlugin(configuration: .diskDeck),
+            // order 10–14：磁盘域五个入口插件（总览 / 卷 / 实时 I/O / 顺序测速 / 硬件）。
+            // 每个入口由自己的插件注册；总览是着陆页，启动即激活。
+            DiskOverviewPlugin(),
+            DiskVolumesPlugin(),
+            DiskLiveIOPlugin(),
+            DiskSpeedTestPlugin(),
+            DiskHardwarePlugin(),
             // order 79：品牌主题（只加载 lumi 主题，跟随系统 / 暗 / 亮）。
             ThemePackPlugin(
                 id: "com.coffic.diskdeck.plugin.theme-pack",

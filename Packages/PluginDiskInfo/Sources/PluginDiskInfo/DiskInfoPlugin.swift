@@ -8,8 +8,9 @@ import SwiftUI
 
 /// 磁盘信息插件的品牌化参数。
 ///
-/// 同一个共享包同时服务 Lumi（侧栏应用）与 DiskDeck（单一用途 App）：
-/// 两者只有插件 id、排序、启用策略和是否启动即激活入口不同。
+/// 同一个共享包同时服务 Lumi（组合视图插件）与 DiskDeck（五个入口插件，
+/// 见 `DiskEntryPluginConfiguration`）；本配置只服务 Lumi 的组合视图插件，
+/// 允许宿主定制插件 id、排序、启用策略与是否启动即激活入口。
 public struct DiskInfoPluginConfiguration: Sendable {
     public var pluginID: String
     public var order: Int
@@ -31,15 +32,6 @@ public struct DiskInfoPluginConfiguration: Sendable {
         self.stage = stage
         self.autoActivatesOnBoot = autoActivatesOnBoot
     }
-
-    /// DiskDeck 宿主的配置：唯一的内容来源，启动即显示。
-    public static let diskDeck = DiskInfoPluginConfiguration(
-        pluginID: "com.coffic.diskdeck.plugin.disk-info",
-        order: 10,
-        policy: .required,
-        stage: .stable,
-        autoActivatesOnBoot: true
-    )
 }
 
 @MainActor

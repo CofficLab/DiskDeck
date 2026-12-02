@@ -28,7 +28,7 @@ struct DiskSpeedProgress: Equatable, Sendable {
 }
 
 /// 测速结果。
-struct DiskSpeedResult: Equatable, Sendable {
+struct DiskSpeedResult: Equatable, Codable, Sendable {
     let targetName: String
     let targetPath: String
     let fileBytes: Int64

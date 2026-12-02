@@ -21,8 +21,12 @@ final class DiskSpeedTestViewModel: ObservableObject {
     @Published private(set) var result: DiskSpeedResult?
     @Published private(set) var errorMessage: String?
     @Published private(set) var cancellationMessage: String?
+    @Published private(set) var history: [DiskSpeedResult] = []
 
     private var task: Task<Void, Never>?
+
+    /// 由宿主插件注入；nil 时不持久化（Lumi 的组合视图不落盘）。
+    var historyStore: DiskSpeedHistoryStore?
 
     var selectedTarget: DiskSpeedTarget? {
         targets.first { $0.id == selectedTargetID } ?? targets.first
@@ -85,6 +89,10 @@ final class DiskSpeedTestViewModel: ObservableObject {
                 liveWriteBytesPerSecond = next.writeBytesPerSecond
                 liveReadBytesPerSecond = next.readBytesPerSecond
                 phase = .finished
+                if let historyStore {
+                    historyStore.append(next)
+                    history = historyStore.load()
+                }
             } catch is CancellationError {
                 phase = .idle
                 cancellationMessage = DiskInfoLocalization.string("The speed test was cancelled.")
@@ -99,6 +107,16 @@ final class DiskSpeedTestViewModel: ObservableObject {
 
     func cancel() {
         task?.cancel()
+    }
+
+    func loadHistory() {
+        guard let historyStore else { return }
+        history = historyStore.load()
+    }
+
+    func clearHistory() {
+        historyStore?.clear()
+        history = []
     }
 
     private func apply(_ update: DiskSpeedProgress) {
